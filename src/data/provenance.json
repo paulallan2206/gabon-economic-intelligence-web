@@ -1,0 +1,77 @@
+{
+  "archive": "Gabon_Economic_Intelligence-20261128T185856Z-1-001.zip",
+  "files": [
+    {
+      "file": "data/processed/gabon_eco_gdp_per_capita.csv",
+      "sha256": "885d17f8a74fc92577317a10662321b954768a30d29424c299df90075963e148"
+    },
+    {
+      "file": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+      "sha256": "b5396045992e2996a74724f6607ad639b463cf339b97406f1562fec2b525d29d"
+    },
+    {
+      "file": "data/processed/gabon_eco_gdp_real_growth.csv",
+      "sha256": "95f24c674770a18464fc57747388cc2f41f2740629b0f0eb59dcaad007acdfd2"
+    },
+    {
+      "file": "data/processed/oil_dependency_annual_changes.csv",
+      "sha256": "e47ae53860d2886b822640d6881066ae88ec13620143a7f7a1c8a1ad18f94927"
+    },
+    {
+      "file": "data/processed/oil_dependency_changes_pearson.csv",
+      "sha256": "54d125cbb259bc930ee1d436e855cc5a34a9e03ddae849a8b62c0c35f956b790"
+    },
+    {
+      "file": "data/processed/oil_dependency_changes_spearman.csv",
+      "sha256": "044ec920fb4a1dd27c31d81f42e7cef239ff932d50eb34cd2b6b62a6c45ee087"
+    },
+    {
+      "file": "data/processed/oil_dependency_common_period.csv",
+      "sha256": "e963b1a4c7341eed4049713c38eff3bad9effcc945d048f1668388427585970e"
+    },
+    {
+      "file": "data/processed/oil_dependency_complete.csv",
+      "sha256": "8a10ade9b0bb9babd0178e90aa9015e5200aa8a16072ed039f3c687a3d996307"
+    },
+    {
+      "file": "data/processed/oil_dependency_coverage.json",
+      "sha256": "c02d479eb3c9e11ea74640c3f9778a7f9c2f26176522057697605ac057c819db"
+    },
+    {
+      "file": "data/processed/oil_dependency_index_base100.csv",
+      "sha256": "6dd18173b3474823f1ac322a10e35fe1c5881c17dda70d562258a9893c9a9f7d"
+    },
+    {
+      "file": "data/processed/oil_dependency_pearson.csv",
+      "sha256": "8185e0e39515e073e9672a56f632536116fc085c1c09b9a2d0e2236547f0227a"
+    },
+    {
+      "file": "data/processed/oil_dependency_spearman.csv",
+      "sha256": "a7a2e2fcee96d4f4d98ea2fa6be6d628c20cd2d10491249bb2eba10fde77bb9b"
+    },
+    {
+      "file": "data/processed/population_growth_validation.csv",
+      "sha256": "9d670627105bf68dc200fd7a488c4bb6076cc8700ef174c07d67a38f614d7e5d"
+    },
+    {
+      "file": "data/processed/wb_gdp_comparison.csv",
+      "sha256": "487182ba62e44bd081363bbf0f61c1fd0c503550a7f5d666c49ea1c751ec783e"
+    },
+    {
+      "file": "data/processed/wb_gdp_real_growth.csv",
+      "sha256": "e55ef54edd3cd902b14c7fdbaac2f9f4b581a96aeb6d6919d7ea599dd72badad"
+    },
+    {
+      "file": "data/processed/wb_population_growth.csv",
+      "sha256": "383dd35c34bb95613132e58e987df83733e060c36eb033d721a8320cd6003ba5"
+    },
+    {
+      "file": "data/raw/fuel_exports_pct_merchandise_wdi_raw.csv",
+      "sha256": "47dcb4b0bc51b07863634cb723067902748bc5b49e70cc91feefa8bb47b00d6c"
+    },
+    {
+      "file": "data/raw/oil_rents_pct_gdp_wdi_raw.csv",
+      "sha256": "1c2a29b168214a3e24139c25bb2a1d45367dfdb71379e6c069fa438032ce808d"
+    }
+  ]
+}

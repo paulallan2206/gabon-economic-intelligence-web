@@ -1,0 +1,130 @@
+/* Global data-view extensions of the dashboard's semantic design system. */
+.economic-chart {
+  height: 260px;
+  min-width: 0;
+  margin: 16px -3px 8px;
+}
+.chart-loading,
+.chart-unavailable {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.chart-unavailable svg {
+  color: var(--primary);
+}
+.chart-unavailable strong {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.chart-unavailable span {
+  font-size: 10px;
+  text-align: center;
+}
+.observation-tooltip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 6px;
+  padding: 13px;
+  max-width: min(290px, 75vw);
+  box-shadow: var(--soft-shadow);
+}
+.observation-tooltip > strong {
+  font-size: 12px;
+}
+.observation-tooltip > div {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.observation-tooltip b,
+.observation-tooltip small,
+.tooltip-name {
+  display: block;
+}
+.tooltip-name {
+  font-size: 10px;
+  color: var(--item-accent);
+  margin-bottom: 4px;
+}
+.observation-tooltip b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.observation-tooltip b small {
+  display: inline;
+  font-weight: 400;
+}
+.observation-tooltip small {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin-top: 3px;
+}
+.kpi-value {
+  flex-wrap: wrap;
+  row-gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-value > span {
+  white-space: nowrap;
+}
+.dimension-value {
+  font-variant-numeric: tabular-nums;
+}
+.dimension-bottom {
+  flex-wrap: wrap;
+  gap: 8px;
+  line-height: 1.7;
+}
+.dimension-bottom > span {
+  flex: 1;
+}
+.observation-table .data-table {
+  min-width: 1040px;
+}
+.observation-table .data-table td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.observation-table .data-table th {
+  max-width: 170px;
+  vertical-align: top;
+}
+.observation-table .data-table small {
+  display: block;
+  font-size: 8px;
+  margin-top: 4px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--muted-foreground);
+}
+.data-table-panel .table-scroll {
+  max-height: 530px;
+}
+.data-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .economic-chart {
+    height: 245px;
+  }
+  .kpi-value {
+    font-size: 25px;
+  }
+  .observation-tooltip {
+    max-width: 230px;
+  }
+  .chart-source {
+    flex-wrap: wrap;
+    line-height: 1.7;
+  }
+}

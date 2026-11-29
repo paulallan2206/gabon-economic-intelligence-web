@@ -1,9 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { latestObservation, observations } from "./economic-data";
+import {
+  latestObservation,
+  observations,
+  getCoverage,
+  correlationSample,
+  oilIds,
+  pearson,
+  observationsCsv,
+} from "./economic-data";
 describe("Economic data integrity", () => {
-  it("does not fabricate observations before source import", () => {
-    expect(observations).toEqual([]);
-    expect(latestObservation(observations, "gdp_growth", 2000, 2025)).toBeNull();
+  it("imports exactly the source archive's observations without filling missing values", () => {
+    expect(observations).toHaveLength(182);
+    expect(observations.filter((row) => row.value === null)).toHaveLength(9);
+    expect(latestObservation(observations, "gdp_growth", 2000, 2025)?.value).toBe(3.232343);
+    expect(latestObservation(observations, "gdp_per_capita", 2000, 2025)?.value).toBe(8263.033216);
   });
   it("never turns a missing value into zero", () => {
     expect(
@@ -37,5 +47,70 @@ describe("Economic data integrity", () => {
         2025,
       ),
     ).toBeNull();
+  });
+});
+
+describe("Imported coverage and correlations", () => {
+  it("preserves the actual coverage of each oil dimension", () => {
+    expect(getCoverage("oil_rents")).toEqual({
+      available: 22,
+      missing: 4,
+      first: 2000,
+      last: 2021,
+    });
+    expect(getCoverage("fuel_exports")).toEqual({
+      available: 24,
+      missing: 2,
+      first: 2000,
+      last: 2023,
+    });
+    expect(getCoverage("oil_revenue")).toEqual({
+      available: 23,
+      missing: 3,
+      first: 2000,
+      last: 2024,
+    });
+    expect(latestObservation(observations, "oil_rents", 2022, 2025)).toBeNull();
+  });
+  it("retains the budgetary source status and revised Banque de France value", () => {
+    expect(
+      observations.find((row) => row.indicator === "oil_revenue" && row.year === 2021)?.status,
+    ).toBe("preliminary");
+    expect(latestObservation(observations, "oil_revenue", 2000, 2025)?.value).toBeCloseTo(
+      40.23346043213593,
+      12,
+    );
+    expect(latestObservation(observations, "oil_revenue", 2000, 2025)?.reference).toContain(
+      "Banque de France",
+    );
+  });
+  it("matches the archived Pearson correlation in levels on the 20 common observations", () => {
+    const sample = correlationSample(observations, oilIds, 2000, 2025, false);
+    expect(sample).toHaveLength(20);
+    expect(pearson(sample, 0, 1)).toBeCloseTo(0.7934321131348611, 12);
+    expect(pearson(sample, 0, 2)).toBeCloseTo(0.8994362136401856, 12);
+  });
+  it("excludes differences crossing missing 2006 and 2011 instead of treating them as annual", () => {
+    const sample = correlationSample(observations, oilIds, 2000, 2025, true);
+    expect(sample).toHaveLength(17);
+    expect(sample.map((row) => row.year)).not.toContain(2007);
+    expect(sample.map((row) => row.year)).not.toContain(2012);
+    expect(pearson(sample, 0, 1)).toBeCloseTo(0.44015154919285754, 12);
+  });
+  it("uses only observations inside the selected filter for differences", () => {
+    const sample = correlationSample(observations, oilIds, 2017, 2019, true);
+    expect(sample.map((row) => row.year)).toEqual([2018, 2019]);
+    expect(pearson(sample, 0, 1)).toBeNull();
+  });
+  it("does not claim a correlation with constant series or insufficient data", () => {
+    expect(pearson([{ values: [1, 2] }, { values: [1, 3] }, { values: [1, 4] }], 0, 1)).toBeNull();
+  });
+  it("exports missing economic observations as empty cells with their original source", () => {
+    const row = observations.find((item) => item.indicator === "oil_revenue" && item.year === 2006);
+    if (!row) throw new Error("Missing source row");
+    expect(row.value).toBeNull();
+    expect(observationsCsv([row])).toContain(
+      '"2006","Recettes pétrolières","% des recettes publiques",,"FMI · Banque de France"',
+    );
   });
 });

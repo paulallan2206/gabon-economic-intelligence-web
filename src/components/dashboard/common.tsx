@@ -1,13 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowDownToLine,
-  ArrowUpRight,
-  CalendarDays,
-  ChartNoAxesCombined,
-  Database,
-  Info,
-  SlidersHorizontal,
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays, Database, Info, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePeriod } from "./period-context";
 import { indicators, latestObservation, observations, type IndicatorId } from "@/lib/economic-data";
@@ -88,7 +80,7 @@ export function PeriodFilter() {
       </div>
       <div className="data-status">
         <span />
-        En attente des données sources
+        Données du projet intégrées
       </div>
     </div>
   );
@@ -98,8 +90,8 @@ export function DataNotice() {
     <div className="data-notice">
       <Info size={17} />
       <p>
-        <strong>La rigueur avant les chiffres.</strong> Les indicateurs seront disponibles après
-        l’import des fichiers réels. Aucune donnée n’est simulée.
+        <strong>La rigueur avant les chiffres.</strong> Les séries proviennent de vos fichiers CSV.
+        Les années manquantes et les statuts d’origine sont conservés.
       </p>
       <Link to="/donnees">
         En savoir plus <ArrowUpRight size={14} />
@@ -131,7 +123,14 @@ export function Kpi({
           : "—"}
         <span>{metric.unit}</span>
       </div>
-      <div className="kpi-foot">
+      <div
+        className="kpi-foot"
+        title={
+          latest
+            ? `${latest.reference ?? latest.source} · ${latest.status}`
+            : "Aucune observation disponible"
+        }
+      >
         <span className="small-status-dot" />
         {latest ? `${latest.year} · ${latest.source}` : "Donnée non disponible"}
         <span className="kpi-period">
@@ -139,88 +138,6 @@ export function Kpi({
         </span>
       </div>
     </article>
-  );
-}
-export function EmptyChart({
-  title,
-  subtitle,
-  legend,
-  children,
-  compact = false,
-}: {
-  title: string;
-  subtitle: string;
-  legend: { label: string; tone: string }[];
-  children?: ReactNode;
-  compact?: boolean;
-}) {
-  const { start, end } = usePeriod();
-  const ticks = Array.from(
-    new Set([
-      start,
-      Math.round(start + (end - start) / 4),
-      Math.round(start + (end - start) / 2),
-      Math.round(start + ((end - start) * 3) / 4),
-      end,
-    ]),
-  );
-  return (
-    <section className={`chart-panel ${compact ? "compact" : ""}`}>
-      <div className="panel-heading">
-        <div>
-          <h2>{title}</h2>
-          <p>{subtitle}</p>
-        </div>
-        {children ?? (
-          <Button
-            variant="ghost"
-            size="icon"
-            disabled
-            title="Export disponible après import"
-            aria-label="Exporter le graphique"
-          >
-            <ArrowDownToLine />
-          </Button>
-        )}
-      </div>
-      <div className="chart-legends">
-        {legend.map((item) => (
-          <span key={item.label}>
-            <i className={`legend-line tone-${item.tone}`} />
-            {item.label}
-          </span>
-        ))}
-      </div>
-      <div className="empty-chart">
-        <div className="chart-grid" />
-        <div className="empty-chart-message">
-          <span className="empty-chart-icon">
-            <ChartNoAxesCombined size={25} />
-          </span>
-          <strong>Les données donnent le tempo.</strong>
-          <span>Cette série attend ses données sources.</span>
-          <Link to="/donnees">
-            Consulter la couverture <ArrowUpRight size={13} />
-          </Link>
-        </div>
-      </div>
-      <div className="chart-x-axis">
-        {ticks.map((year) => (
-          <span key={year}>{year}</span>
-        ))}
-      </div>
-      <div className="chart-source">
-        <span>
-          Source :{" "}
-          {legend.some((l) => l.tone === "gold")
-            ? "WDI · FMI · Banque de France"
-            : "Banque mondiale · WDI"}
-        </span>
-        <span>
-          {start}–{end}
-        </span>
-      </div>
-    </section>
   );
 }
 export function SectionHeading({

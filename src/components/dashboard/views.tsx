@@ -19,9 +19,23 @@ import {
   GitCompareArrows,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageHeading, PeriodFilter, DataNotice, Kpi, EmptyChart, SectionHeading } from "./common";
+import { PageHeading, PeriodFilter, DataNotice, Kpi, SectionHeading } from "./common";
 import { usePeriod } from "./period-context";
-import { indicators, type IndicatorId } from "@/lib/economic-data";
+import {
+  indicators,
+  observations,
+  latestObservation,
+  formatNumber,
+  getCoverage,
+  correlationSample,
+  oilIds,
+  pearson,
+  exportObservations,
+  meanValue,
+  type IndicatorId,
+} from "@/lib/economic-data";
+import { EconomicChart } from "./economic-chart";
+import { ObservationTable } from "./observation-table";
 const dimensions = [
   {
     id: "oil_rents" as const,
@@ -49,6 +63,7 @@ const dimensions = [
   },
 ];
 function OilDimensions() {
+  const { start, end } = usePeriod();
   return (
     <div className="oil-dimensions">
       {dimensions.map((item, index) => (
@@ -62,10 +77,19 @@ function OilDimensions() {
           <h3>{item.name}</h3>
           <p>{item.description}</p>
           <div className="dimension-value">
-            —<span>{indicators[item.id].unit}</span>
+            {formatNumber(latestObservation(observations, item.id, start, end)?.value ?? null)}
+            <span>{indicators[item.id].unit}</span>
           </div>
           <div className="dimension-bottom">
-            <span>Couverture à confirmer</span>
+            <span>
+              {(() => {
+                const coverage = getCoverage(item.id, start, end);
+                const latest = latestObservation(observations, item.id, start, end);
+                return coverage.available
+                  ? `${coverage.first}–${coverage.last} · ${coverage.available} observations · dernière : ${latest?.year}`
+                  : "Aucune observation sur cette période";
+              })()}
+            </span>
             <ArrowUpRight size={16} />
           </div>
         </article>
@@ -74,6 +98,7 @@ function OilDimensions() {
   );
 }
 export function Overview() {
+  const { start, end } = usePeriod();
   const [mode, setMode] = useState("growth");
   return (
     <>
@@ -96,18 +121,18 @@ export function Overview() {
         <Kpi id="population_growth" icon={<Users size={18} />} accent="blue" />
       </div>
       <div className="overview-charts">
-        <EmptyChart
+        <EconomicChart
           title="Trajectoires de croissance"
           subtitle={
             mode === "growth" ? "Variation annuelle · %" : "Dollars américains courants · USD"
           }
-          legend={
+          series={
             mode === "growth"
               ? [
-                  { label: "PIB réel", tone: "green" },
-                  { label: "PIB réel par habitant", tone: "blue" },
+                  { id: "gdp_growth", label: "PIB réel", tone: "green" },
+                  { id: "gdp_per_capita_growth", label: "PIB réel par habitant", tone: "blue" },
                 ]
-              : [{ label: "PIB par habitant", tone: "blue" }]
+              : [{ id: "gdp_per_capita", label: "PIB par habitant", tone: "blue" }]
           }
         >
           <div className="segmented">
@@ -128,11 +153,11 @@ export function Overview() {
               PIB / hab.
             </Button>
           </div>
-        </EmptyChart>
-        <EmptyChart
+        </EconomicChart>
+        <EconomicChart
           title="Dynamique démographique"
           subtitle="Croissance de la population · % annuel"
-          legend={[{ label: "Population", tone: "blue" }]}
+          series={[{ id: "population_growth", label: "Population", tone: "blue" }]}
           compact
         />
       </div>
@@ -148,9 +173,11 @@ export function Overview() {
         </div>
         <div>
           <p>
-            La dépendance pétrolière se lit dans la production, les exportations et les finances
-            publiques. Ces dimensions doivent être comparées sur leurs périodes communes de
-            disponibilité.
+            Sur {start}–{end}, la croissance moyenne du PIB réel par habitant atteint{" "}
+            {formatNumber(meanValue("gdp_per_capita_growth", start, end))} % par an. Les trois
+            dimensions pétrolières disposent de{" "}
+            {correlationSample(observations, oilIds, start, end, false).length} années communes
+            renseignées. Ces constats sont descriptifs, non causaux.
           </p>
           <Button asChild variant="link">
             <Link to="/analyses">
@@ -176,12 +203,12 @@ export function Growth() {
         <Kpi id="gdp_growth" icon={<TrendingUp />} />
         <Kpi id="gdp_per_capita_growth" icon={<ChartNoAxesCombined />} accent="blue" />
       </div>
-      <EmptyChart
+      <EconomicChart
         title="Croissance du PIB réel et du PIB réel par habitant"
         subtitle="Variation annuelle · %"
-        legend={[
-          { label: "PIB réel", tone: "green" },
-          { label: "PIB réel par habitant", tone: "blue" },
+        series={[
+          { id: "gdp_growth", label: "PIB réel", tone: "green" },
+          { id: "gdp_per_capita_growth", label: "PIB réel par habitant", tone: "blue" },
         ]}
       />
       <div className="reading-note">
@@ -189,20 +216,21 @@ export function Growth() {
         <div>
           <h3>Deux lectures complémentaires</h3>
           <p>
-            La croissance par habitant intègre l’évolution démographique. Les deux séries seront
+            La croissance par habitant intègre l’évolution démographique. Les deux séries sont
             comparées sans combler les années manquantes.
           </p>
         </div>
       </div>
-      <EmptyChart
+      <EconomicChart
         title="PIB par habitant en dollars courants"
         subtitle="USD courants · Les variations reflètent aussi les prix et les taux de change"
-        legend={[{ label: "PIB par habitant", tone: "blue" }]}
+        series={[{ id: "gdp_per_capita", label: "PIB par habitant", tone: "blue" }]}
       />
     </>
   );
 }
 export function Population() {
+  const { start, end } = usePeriod();
   return (
     <>
       <PageHeading
@@ -216,18 +244,22 @@ export function Population() {
         <Kpi id="population_growth" icon={<Users />} accent="blue" />
         <Kpi id="gdp_per_capita_growth" icon={<ChartNoAxesCombined />} />
       </div>
-      <EmptyChart
+      <EconomicChart
         title="Évolution de la croissance démographique"
         subtitle="Variation annuelle de la population · %"
-        legend={[{ label: "Croissance démographique", tone: "blue" }]}
+        series={[{ id: "population_growth", label: "Croissance démographique", tone: "blue" }]}
       />
       <div className="reading-note">
         <Info />
         <div>
           <h3>Le ralentissement démographique à examiner</h3>
           <p>
-            La présence, l’ampleur et les périodes d’un éventuel ralentissement seront évaluées à
-            partir de la série réelle, une fois importée. Aucune tendance n’est présumée.
+            La moyenne annuelle WDI est de{" "}
+            {formatNumber(meanValue("population_growth", 2000, 2012))} % sur 2000–2012, contre{" "}
+            {formatNumber(meanValue("population_growth", 2013, 2025))} % sur 2013–2025. Sur la
+            période sélectionnée ({start}–{end}), elle atteint{" "}
+            {formatNumber(meanValue("population_growth", start, end))} %. Comparaison descriptive,
+            calculée à partir des observations.
           </p>
         </div>
       </div>
@@ -245,10 +277,10 @@ export function Oil() {
       <PeriodFilter />
       <DataNotice />
       <OilDimensions />
-      <EmptyChart
+      <EconomicChart
         title="Les trajectoires de dépendance pétrolière"
         subtitle="Parts en % · Les dénominateurs diffèrent selon la dimension"
-        legend={dimensions.map((d) => ({ label: d.name, tone: d.tone }))}
+        series={dimensions.map((d) => ({ id: d.id, label: d.name, tone: d.tone }))}
       />
       <SectionHeading number="01" title="Des mesures à ne pas confondre" />
       <div className="method-list">
@@ -266,9 +298,10 @@ export function Oil() {
         <div>
           <h3>Des couvertures potentiellement différentes</h3>
           <p>
-            Les périodes de disponibilité et le statut des recettes publiques seront documentés à
-            partir des fichiers sources. Les comparaisons porteront uniquement sur des observations
-            disponibles et comparables.
+            Rentes pétrolières : 2000–2021. Exportations de combustibles : 2000–2023. Recettes
+            pétrolières : 2000–2024, avec 2006 et 2011 manquants. Le dénominateur budgétaire
+            correspond aux recettes hors dons. Les statuts réalisés, estimés et préliminaires sont
+            conservés ; les combustibles ne se limitent pas au pétrole brut.
           </p>
         </div>
       </div>
@@ -277,6 +310,8 @@ export function Oil() {
 }
 export function Analyses() {
   const [mode, setMode] = useState("levels");
+  const { start, end } = usePeriod();
+  const sample = correlationSample(observations, oilIds, start, end, mode === "changes");
   return (
     <>
       <PageHeading
@@ -329,13 +364,15 @@ export function Analyses() {
               </tr>
             </thead>
             <tbody>
-              {dimensions.map((d) => (
+              {dimensions.map((d, a) => (
                 <tr key={d.name}>
                   <th>{d.name}</th>
-                  {dimensions.map((other) => (
+                  {dimensions.map((other, b) => (
                     <td key={other.name}>
-                      <span>—</span>
-                      <small>Non calculée</small>
+                      <span>{formatNumber(pearson(sample, a, b), 3)}</span>
+                      <small>
+                        {sample.length >= 3 ? `n = ${sample.length}` : "Observations insuffisantes"}
+                      </small>
                     </td>
                   ))}
                 </tr>
@@ -344,8 +381,10 @@ export function Analyses() {
           </table>
         </div>
         <p className="matrix-footnote">
-          Calcul en attente des séries réelles · Nombre d’observations et période commune à
-          documenter.
+          Pearson · {mode === "levels" ? "niveaux en %" : "variations en points de pourcentage"} ·{" "}
+          {sample.length} observations communes{" "}
+          {sample.length ? `(${sample[0]?.year}–${sample.at(-1)?.year})` : ""} · filtre {start}–
+          {end}. Minimum : 3 observations et variance non nulle.
         </p>
       </section>
       <div className="reading-note">
@@ -359,7 +398,7 @@ export function Analyses() {
           <p>
             {mode === "levels"
               ? "Des tendances communes peuvent augmenter la corrélation sans traduire une relation directe entre les dimensions. Les résultats nécessitent une lecture prudente."
-              : "Les variations annuelles ne seront calculées que pour deux années consécutives renseignées. Une année manquante interrompt le calcul ; elle n’est jamais remplacée par zéro."}
+              : "Les variations sont calculées uniquement entre deux années consécutives renseignées et incluses dans le filtre. Les exports du projet contiennent 19 différences, dont 2005→2007 et 2010→2012 : ces écarts sur deux ans sont exclus ici. Sur 2000–2025, 17 variations annuelles communes subsistent. Aucun zéro ne remplace une absence."}
           </p>
         </div>
       </div>
@@ -371,7 +410,7 @@ const sources = [
     name: "Banque mondiale",
     tag: "WDI",
     description:
-      "Croissance, revenu par habitant, population et indicateurs de dépendance pétrolière.",
+      "Population, rentes pétrolières et exportations de combustibles. Série de PIB réel utilisée pour validation.",
     href: "https://data.worldbank.org/country/gabon",
   },
   {
@@ -390,7 +429,7 @@ const sources = [
     name: "Gabon Eco",
     tag: "GABON",
     description:
-      "Source du projet à identifier précisément dans les fichiers et leur documentation.",
+      "Séries nationales de PIB réel, PIB réel par habitant et PIB par habitant. 26 années, statut final fourni par la source.",
     href: null,
   },
 ];
@@ -410,12 +449,13 @@ export function DataMethodology() {
           <FileSpreadsheet size={27} />
         </span>
         <div>
-          <h2>Les fichiers sources ne sont pas encore importés.</h2>
+          <h2>Les données de votre projet sont intégrées.</h2>
           <p>
-            CSV ou JSON du projet · Les indicateurs restent non renseignés jusqu’à leur intégration.
+            7 indicateurs · {observations.filter((row) => row.value !== null).length} valeurs
+            disponibles sur {observations.length} observations · fichiers CSV de l’archive.
           </p>
         </div>
-        <span className="status-label">EN ATTENTE</span>
+        <span className="status-label">IMPORTÉ</span>
       </div>
       <SectionHeading number="01" title="Les sources de référence" />
       <div className="sources-grid">
@@ -440,7 +480,7 @@ export function DataMethodology() {
             <p>{source.description}</p>
             <span className="source-awaiting">
               <span />
-              Couverture à confirmer
+              Références du projet
             </span>
           </article>
         ))}
@@ -458,8 +498,8 @@ export function DataMethodology() {
           <Button
             variant="outline"
             size="sm"
-            disabled
-            title="L’export sera disponible lorsque les données seront intégrées"
+            onClick={() => exportObservations(start, end)}
+            title="Exporter les observations, sources et statuts de la période"
           >
             <ArrowDownToLine />
             Exporter le CSV
@@ -471,7 +511,7 @@ export function DataMethodology() {
               <tr>
                 <th>Indicateur</th>
                 <th>Unité</th>
-                <th>Source prévue</th>
+                <th>Source utilisée</th>
                 <th>Couverture réelle</th>
               </tr>
             </thead>
@@ -482,7 +522,14 @@ export function DataMethodology() {
                   <td>{indicators[id].unit}</td>
                   <td>{indicators[id].source}</td>
                   <td>
-                    <span className="unavailable">À confirmer</span>
+                    <span className="unavailable">
+                      {(() => {
+                        const coverage = getCoverage(id, start, end);
+                        return coverage.available
+                          ? `${coverage.first}–${coverage.last} · ${coverage.available} valeurs · ${coverage.missing} manquantes`
+                          : "Aucune observation";
+                      })()}
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -490,7 +537,23 @@ export function DataMethodology() {
           </table>
         </div>
       </div>
-      <SectionHeading number="03" title="Principes & limites d’interprétation" />
+      <SectionHeading number="03" title="Les observations annuelles" />
+      <ObservationTable />
+      <div className="reading-note">
+        <Info />
+        <div>
+          <h3>Traçabilité et contrôle des exports</h3>
+          <p>
+            Les valeurs affichées proviennent des trois CSV Gabon Eco, de wb_population_growth.csv
+            et de oil_dependency_complete.csv. Les recettes 2022–2024 utilisent la série de
+            référence Banque de France, qui remplace les premières valeurs DGEPF dans le notebook.
+            Les données brutes WDI et les références budgétaires du notebook ont été contrôlées ;
+            aucune valeur récente n’a été récupérée en ligne. Les graphiques conservent les trous et
+            les exports CSV les cellules vides.
+          </p>
+        </div>
+      </div>
+      <SectionHeading number="04" title="Principes & limites d’interprétation" />
       <div className="principles-grid">
         {[
           [
@@ -503,7 +566,7 @@ export function DataMethodology() {
           ],
           [
             "Statut budgétaire explicite",
-            "Les données exécutées, provisoires, estimées ou prévisionnelles seront distinguées selon la documentation des sources.",
+            "Les statuts réalisés, estimés et préliminaires sont conservés dans le tableau et l’export. Les millésimes FMI et Banque de France diffèrent ; le statut final de Gabon Eco est celui fourni dans son fichier, pas une validation indépendante.",
           ],
           [
             "Corrélation, pas causalité",

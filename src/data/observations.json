@@ -1,0 +1,1640 @@
+[
+  {
+    "year": 2000,
+    "indicator": "gdp_growth",
+    "value": -1.883185,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2001,
+    "indicator": "gdp_growth",
+    "value": 2.149649,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2002,
+    "indicator": "gdp_growth",
+    "value": -0.249033,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2003,
+    "indicator": "gdp_growth",
+    "value": 2.247332,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2004,
+    "indicator": "gdp_growth",
+    "value": 0.689537,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2005,
+    "indicator": "gdp_growth",
+    "value": 3.899403,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2006,
+    "indicator": "gdp_growth",
+    "value": -3.633418,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2007,
+    "indicator": "gdp_growth",
+    "value": 6.486606,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2008,
+    "indicator": "gdp_growth",
+    "value": -3.030193,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2009,
+    "indicator": "gdp_growth",
+    "value": -1.195846,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2010,
+    "indicator": "gdp_growth",
+    "value": 7.374775,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2011,
+    "indicator": "gdp_growth",
+    "value": 7.091753,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2012,
+    "indicator": "gdp_growth",
+    "value": 5.251077,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2013,
+    "indicator": "gdp_growth",
+    "value": 5.516994,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2014,
+    "indicator": "gdp_growth",
+    "value": 4.435283,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2015,
+    "indicator": "gdp_growth",
+    "value": 3.878899,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2016,
+    "indicator": "gdp_growth",
+    "value": 2.091442,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2017,
+    "indicator": "gdp_growth",
+    "value": 0.47265,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2018,
+    "indicator": "gdp_growth",
+    "value": 0.908745,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2019,
+    "indicator": "gdp_growth",
+    "value": 3.847858,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2020,
+    "indicator": "gdp_growth",
+    "value": -1.837761,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2021,
+    "indicator": "gdp_growth",
+    "value": 1.467957,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2022,
+    "indicator": "gdp_growth",
+    "value": 3.037614,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2023,
+    "indicator": "gdp_growth",
+    "value": 2.464576,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2024,
+    "indicator": "gdp_growth",
+    "value": 3.368167,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2025,
+    "indicator": "gdp_growth",
+    "value": 3.232343,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_real_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2000,
+    "indicator": "gdp_per_capita_growth",
+    "value": -4.387175,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2001,
+    "indicator": "gdp_per_capita_growth",
+    "value": -0.517762,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2002,
+    "indicator": "gdp_per_capita_growth",
+    "value": -2.885012,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2003,
+    "indicator": "gdp_per_capita_growth",
+    "value": -0.505326,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2004,
+    "indicator": "gdp_per_capita_growth",
+    "value": -2.091088,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2005,
+    "indicator": "gdp_per_capita_growth",
+    "value": -0.262444,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2006,
+    "indicator": "gdp_per_capita_growth",
+    "value": -5.696083,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2007,
+    "indicator": "gdp_per_capita_growth",
+    "value": 2.745245,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2008,
+    "indicator": "gdp_per_capita_growth",
+    "value": -6.372985,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2009,
+    "indicator": "gdp_per_capita_growth",
+    "value": -3.14683,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2010,
+    "indicator": "gdp_per_capita_growth",
+    "value": 3.458351,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2011,
+    "indicator": "gdp_per_capita_growth",
+    "value": 3.359376,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2012,
+    "indicator": "gdp_per_capita_growth",
+    "value": 1.552308,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2013,
+    "indicator": "gdp_per_capita_growth",
+    "value": 1.984806,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2014,
+    "indicator": "gdp_per_capita_growth",
+    "value": 0.869785,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2015,
+    "indicator": "gdp_per_capita_growth",
+    "value": 0.693297,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2016,
+    "indicator": "gdp_per_capita_growth",
+    "value": -0.791832,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2017,
+    "indicator": "gdp_per_capita_growth",
+    "value": -2.163618,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2018,
+    "indicator": "gdp_per_capita_growth",
+    "value": -1.688047,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2019,
+    "indicator": "gdp_per_capita_growth",
+    "value": 1.382576,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2020,
+    "indicator": "gdp_per_capita_growth",
+    "value": -4.155281,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2021,
+    "indicator": "gdp_per_capita_growth",
+    "value": -0.845245,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2022,
+    "indicator": "gdp_per_capita_growth",
+    "value": 0.747534,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2023,
+    "indicator": "gdp_per_capita_growth",
+    "value": 0.210979,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2024,
+    "indicator": "gdp_per_capita_growth",
+    "value": 1.188353,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2025,
+    "indicator": "gdp_per_capita_growth",
+    "value": 0.331924,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita_growth.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2000,
+    "indicator": "gdp_per_capita",
+    "value": 3982.906201,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2001,
+    "indicator": "gdp_per_capita",
+    "value": 3835.757183,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2002,
+    "indicator": "gdp_per_capita",
+    "value": 3966.480019,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2003,
+    "indicator": "gdp_per_capita",
+    "value": 4710.748628,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2004,
+    "indicator": "gdp_per_capita",
+    "value": 5465.791936,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2005,
+    "indicator": "gdp_per_capita",
+    "value": 6547.87614,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2006,
+    "indicator": "gdp_per_capita",
+    "value": 6847.009857,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2007,
+    "indicator": "gdp_per_capita",
+    "value": 8003.542897,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2008,
+    "indicator": "gdp_per_capita",
+    "value": 9688.645197,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2009,
+    "indicator": "gdp_per_capita",
+    "value": 7290.575261,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2010,
+    "indicator": "gdp_per_capita",
+    "value": 8356.74662,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2011,
+    "indicator": "gdp_per_capita",
+    "value": 10219.113934,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2012,
+    "indicator": "gdp_per_capita",
+    "value": 9296.965879,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2013,
+    "indicator": "gdp_per_capita",
+    "value": 9197.701063,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2014,
+    "indicator": "gdp_per_capita",
+    "value": 9201.362766,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2015,
+    "indicator": "gdp_per_capita",
+    "value": 7047.126546,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2016,
+    "indicator": "gdp_per_capita",
+    "value": 6677.070039,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2017,
+    "indicator": "gdp_per_capita",
+    "value": 6921.733731,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2018,
+    "indicator": "gdp_per_capita",
+    "value": 7624.277523,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2019,
+    "indicator": "gdp_per_capita",
+    "value": 7441.178647,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2020,
+    "indicator": "gdp_per_capita",
+    "value": 6605.803461,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2021,
+    "indicator": "gdp_per_capita",
+    "value": 8181.409141,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2022,
+    "indicator": "gdp_per_capita",
+    "value": 8409.207415,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2023,
+    "indicator": "gdp_per_capita",
+    "value": 7802.824333,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2024,
+    "indicator": "gdp_per_capita",
+    "value": 8230.043115,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2025,
+    "indicator": "gdp_per_capita",
+    "value": 8263.033216,
+    "source": "Gabon Eco",
+    "sourceFile": "data/processed/gabon_eco_gdp_per_capita.csv",
+    "status": "final",
+    "reference": "Gabon Eco"
+  },
+  {
+    "year": 2000,
+    "indicator": "population_growth",
+    "value": 2.58540209287646,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2001,
+    "indicator": "population_growth",
+    "value": 2.6318642070048,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2002,
+    "indicator": "population_growth",
+    "value": 2.67810322358967,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2003,
+    "indicator": "population_growth",
+    "value": 2.72905696679518,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2004,
+    "indicator": "population_growth",
+    "value": 2.80043793009716,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2005,
+    "indicator": "population_growth",
+    "value": 2.90380819435636,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2006,
+    "indicator": "population_growth",
+    "value": 3.01803087434569,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2007,
+    "indicator": "population_growth",
+    "value": 3.12630083622847,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2008,
+    "indicator": "population_growth",
+    "value": 3.22072516127824,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2009,
+    "indicator": "population_growth",
+    "value": 3.32765333333101,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2010,
+    "indicator": "population_growth",
+    "value": 3.44994267851283,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2011,
+    "indicator": "population_growth",
+    "value": 3.54739719912158,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2012,
+    "indicator": "population_growth",
+    "value": 3.57746904510728,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2013,
+    "indicator": "population_growth",
+    "value": 3.52009296367142,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2014,
+    "indicator": "population_growth",
+    "value": 3.35844001734251,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2015,
+    "indicator": "population_growth",
+    "value": 3.11465625322556,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2016,
+    "indicator": "population_growth",
+    "value": 2.86485541015556,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2017,
+    "indicator": "population_growth",
+    "value": 2.65889572463952,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2018,
+    "indicator": "population_growth",
+    "value": 2.53688289832205,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2019,
+    "indicator": "population_growth",
+    "value": 2.47279132038176,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2020,
+    "indicator": "population_growth",
+    "value": 2.38922359813697,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2021,
+    "indicator": "population_growth",
+    "value": 2.30612435799096,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2022,
+    "indicator": "population_growth",
+    "value": 2.24763901253797,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2023,
+    "indicator": "population_growth",
+    "value": 2.19891289669511,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2024,
+    "indicator": "population_growth",
+    "value": 2.15636509762581,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2025,
+    "indicator": "population_growth",
+    "value": 2.11142428155027,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/wb_population_growth.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2000,
+    "indicator": "oil_rents",
+    "value": 43.6933433166058,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2001,
+    "indicator": "oil_rents",
+    "value": 28.5621391754189,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2002,
+    "indicator": "oil_rents",
+    "value": 27.1895735624659,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2003,
+    "indicator": "oil_rents",
+    "value": 21.2503487601086,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2004,
+    "indicator": "oil_rents",
+    "value": 25.0988473562294,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2005,
+    "indicator": "oil_rents",
+    "value": 34.837420996188,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2006,
+    "indicator": "oil_rents",
+    "value": 33.9084565801093,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2007,
+    "indicator": "oil_rents",
+    "value": 34.283912273453,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2008,
+    "indicator": "oil_rents",
+    "value": 37.187729257242,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2009,
+    "indicator": "oil_rents",
+    "value": 24.5730772701098,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2010,
+    "indicator": "oil_rents",
+    "value": 33.5096734280311,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2011,
+    "indicator": "oil_rents",
+    "value": 37.4261753637161,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2012,
+    "indicator": "oil_rents",
+    "value": 38.2761163072887,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2013,
+    "indicator": "oil_rents",
+    "value": 30.2411289292074,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2014,
+    "indicator": "oil_rents",
+    "value": 22.1627532667092,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2015,
+    "indicator": "oil_rents",
+    "value": 9.98640233955356,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2016,
+    "indicator": "oil_rents",
+    "value": 9.0185416132992,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2017,
+    "indicator": "oil_rents",
+    "value": 14.3932577694784,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2018,
+    "indicator": "oil_rents",
+    "value": 18.3274076798358,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2019,
+    "indicator": "oil_rents",
+    "value": 16.6842425426461,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2020,
+    "indicator": "oil_rents",
+    "value": 9.97982419987045,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2021,
+    "indicator": "oil_rents",
+    "value": 15.5565091491463,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2022,
+    "indicator": "oil_rents",
+    "value": null,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2023,
+    "indicator": "oil_rents",
+    "value": null,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2024,
+    "indicator": "oil_rents",
+    "value": null,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2025,
+    "indicator": "oil_rents",
+    "value": null,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2000,
+    "indicator": "fuel_exports",
+    "value": 83.3255028286385,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2001,
+    "indicator": "fuel_exports",
+    "value": 82.9503630155978,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2002,
+    "indicator": "fuel_exports",
+    "value": 83.8178488029703,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2003,
+    "indicator": "fuel_exports",
+    "value": 88.3710263827654,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2004,
+    "indicator": "fuel_exports",
+    "value": 76.1833932062393,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2005,
+    "indicator": "fuel_exports",
+    "value": 84.0432355614467,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2006,
+    "indicator": "fuel_exports",
+    "value": 85.6108217616136,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2007,
+    "indicator": "fuel_exports",
+    "value": 83.4131671985386,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2008,
+    "indicator": "fuel_exports",
+    "value": 89.172106484587,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2009,
+    "indicator": "fuel_exports",
+    "value": 83.1348290725266,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2010,
+    "indicator": "fuel_exports",
+    "value": 90.0238109825846,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2011,
+    "indicator": "fuel_exports",
+    "value": 85.8523172012879,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2012,
+    "indicator": "fuel_exports",
+    "value": 71.2999874587435,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2013,
+    "indicator": "fuel_exports",
+    "value": 65.7772359485275,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2014,
+    "indicator": "fuel_exports",
+    "value": 57.3466183308981,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2015,
+    "indicator": "fuel_exports",
+    "value": 41.9546334620749,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2016,
+    "indicator": "fuel_exports",
+    "value": 30.8820467592108,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2017,
+    "indicator": "fuel_exports",
+    "value": 62.2945642697917,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2018,
+    "indicator": "fuel_exports",
+    "value": 53.4577795641384,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2019,
+    "indicator": "fuel_exports",
+    "value": 54.8656896318362,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2020,
+    "indicator": "fuel_exports",
+    "value": 52.9194386591688,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2021,
+    "indicator": "fuel_exports",
+    "value": 52.3128650846528,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2022,
+    "indicator": "fuel_exports",
+    "value": 67.2482428452105,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2023,
+    "indicator": "fuel_exports",
+    "value": 53.9865618745688,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2024,
+    "indicator": "fuel_exports",
+    "value": null,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2025,
+    "indicator": "fuel_exports",
+    "value": null,
+    "source": "Banque mondiale · WDI",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "reported",
+    "reference": "Banque mondiale · WDI"
+  },
+  {
+    "year": 2000,
+    "indicator": "oil_revenue",
+    "value": 67.46439218284202,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Article IV 2005, tableau 3"
+  },
+  {
+    "year": 2001,
+    "indicator": "oil_revenue",
+    "value": 64.15303340149966,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Article IV 2006, tableau 3"
+  },
+  {
+    "year": 2002,
+    "indicator": "oil_revenue",
+    "value": 55.97426470588235,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Article IV 2006, tableau 3"
+  },
+  {
+    "year": 2003,
+    "indicator": "oil_revenue",
+    "value": 55.657230006672386,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Article IV 2006, tableau 3"
+  },
+  {
+    "year": 2004,
+    "indicator": "oil_revenue",
+    "value": 56.518218623481786,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Article IV 2006, tableau 3"
+  },
+  {
+    "year": 2005,
+    "indicator": "oil_revenue",
+    "value": 63.34310850439883,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "preliminary",
+    "reference": "FMI · Article IV 2006, tableau 3"
+  },
+  {
+    "year": 2006,
+    "indicator": "oil_revenue",
+    "value": null,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "missing",
+    "reference": "Source non disponible"
+  },
+  {
+    "year": 2007,
+    "indicator": "oil_revenue",
+    "value": 58.577278005255764,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Revues accord de confirmation 2009, tableau 3"
+  },
+  {
+    "year": 2008,
+    "indicator": "oil_revenue",
+    "value": 65.54379210779597,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "estimate",
+    "reference": "FMI · Rapport 13/55 (2013), tableau 2a"
+  },
+  {
+    "year": 2009,
+    "indicator": "oil_revenue",
+    "value": 49.673590504451035,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "estimate",
+    "reference": "FMI · Rapport 13/55 (2013), tableau 2a"
+  },
+  {
+    "year": 2010,
+    "indicator": "oil_revenue",
+    "value": 53.76226826608506,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "estimate",
+    "reference": "FMI · Rapport 13/55 (2013), tableau 2a"
+  },
+  {
+    "year": 2011,
+    "indicator": "oil_revenue",
+    "value": null,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "missing",
+    "reference": "Source non disponible"
+  },
+  {
+    "year": 2012,
+    "indicator": "oil_revenue",
+    "value": 58.036391205458685,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "estimate",
+    "reference": "FMI · Rapport 15/047 (2015), tableau 2"
+  },
+  {
+    "year": 2013,
+    "indicator": "oil_revenue",
+    "value": 51.25858123569794,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "estimate",
+    "reference": "FMI · Rapport 16/086 (2016), tableau 2"
+  },
+  {
+    "year": 2014,
+    "indicator": "oil_revenue",
+    "value": 44.06130268199234,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "estimate",
+    "reference": "FMI · Rapport 16/086 (2016), tableau 2"
+  },
+  {
+    "year": 2015,
+    "indicator": "oil_revenue",
+    "value": 39.14964108227499,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "preliminary",
+    "reference": "FMI · Rapport 16/086 (2016), tableau 2"
+  },
+  {
+    "year": 2016,
+    "indicator": "oil_revenue",
+    "value": 29.70505617977528,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Rapport 19/389 (2019), tableau 3a"
+  },
+  {
+    "year": 2017,
+    "indicator": "oil_revenue",
+    "value": 40.33731553056922,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Rapport 20/109 (2020), tableau 3a"
+  },
+  {
+    "year": 2018,
+    "indicator": "oil_revenue",
+    "value": 36.87539531941809,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "preliminary",
+    "reference": "FMI · Rapport 20/109 (2020), tableau 3a"
+  },
+  {
+    "year": 2019,
+    "indicator": "oil_revenue",
+    "value": 38.684619368203,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Rapport 22/216 (2022), tableau 3a"
+  },
+  {
+    "year": 2020,
+    "indicator": "oil_revenue",
+    "value": 38.476436410587475,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "FMI · Rapport 22/216 (2022), tableau 3a"
+  },
+  {
+    "year": 2021,
+    "indicator": "oil_revenue",
+    "value": 36.25837903717245,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "preliminary",
+    "reference": "FMI · Rapport 22/216 (2022), tableau 3a"
+  },
+  {
+    "year": 2022,
+    "indicator": "oil_revenue",
+    "value": 52.93874172185431,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "Banque de France · Monographie économique Gabon 2024"
+  },
+  {
+    "year": 2023,
+    "indicator": "oil_revenue",
+    "value": 51.38388379091281,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "Banque de France · Monographie économique Gabon 2024"
+  },
+  {
+    "year": 2024,
+    "indicator": "oil_revenue",
+    "value": 40.23346043213593,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "realized",
+    "reference": "Banque de France · Monographie économique Gabon 2024"
+  },
+  {
+    "year": 2025,
+    "indicator": "oil_revenue",
+    "value": null,
+    "source": "FMI · Banque de France",
+    "sourceFile": "data/processed/oil_dependency_complete.csv",
+    "status": "missing",
+    "reference": "Source non disponible"
+  }
+]

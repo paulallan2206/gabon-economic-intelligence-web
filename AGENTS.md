@@ -36,4 +36,7 @@ use the editor.
 - Keep the shared dashboard shell and period provider around the root Outlet so navigation preserves the selected analysis period.
 - Keep indicator definitions and verified observations in the browser-safe economic-data module; derive KPIs from available observations rather than literal values.
 - Before source files are integrated, render explicit unavailable states instead of chart curves or numerical substitutes; this preserves data provenance.
+- Keep normalized observations, original imported CSVs, and file hashes together under src/data; preserve source references and budgetary statuses without executing imported notebooks.
+- Calculate Pearson correlations on the all-dimensions common sample; annual changes require consecutive calendar years inside the selected period so missing years cannot produce multi-year differences.
+- Render data charts with Recharts using semantic CSS tokens and connectNulls=false; CSV exports retain empty values and include units, source references, and statuses.
 - Keep each analysis section as a separate content route with its own metadata so navigation and page sharing remain meaningful.
