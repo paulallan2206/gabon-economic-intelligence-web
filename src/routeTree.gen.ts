@@ -10,33 +10,92 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalysesRouteImport } from './routes/analyses'
+import { Route as CroissanceRouteImport } from './routes/croissance'
+import { Route as DonneesRouteImport } from './routes/donnees'
+import { Route as PetroleRouteImport } from './routes/petrole'
+import { Route as PopulationRouteImport } from './routes/population'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesRoute = AnalysesRouteImport.update({
+  id: '/analyses',
+  path: '/analyses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CroissanceRoute = CroissanceRouteImport.update({
+  id: '/croissance',
+  path: '/croissance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonneesRoute = DonneesRouteImport.update({
+  id: '/donnees',
+  path: '/donnees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PetroleRoute = PetroleRouteImport.update({
+  id: '/petrole',
+  path: '/petrole',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PopulationRoute = PopulationRouteImport.update({
+  id: '/population',
+  path: '/population',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analyses': typeof AnalysesRoute
+  '/croissance': typeof CroissanceRoute
+  '/donnees': typeof DonneesRoute
+  '/petrole': typeof PetroleRoute
+  '/population': typeof PopulationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analyses': typeof AnalysesRoute
+  '/croissance': typeof CroissanceRoute
+  '/donnees': typeof DonneesRoute
+  '/petrole': typeof PetroleRoute
+  '/population': typeof PopulationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analyses': typeof AnalysesRoute
+  '/croissance': typeof CroissanceRoute
+  '/donnees': typeof DonneesRoute
+  '/petrole': typeof PetroleRoute
+  '/population': typeof PopulationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/analyses' | '/croissance' | '/donnees' | '/petrole' | '/population'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/analyses' | '/croissance' | '/donnees' | '/petrole' | '/population'
+  id:
+    | '__root__'
+    | '/'
+    | '/analyses'
+    | '/croissance'
+    | '/donnees'
+    | '/petrole'
+    | '/population'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalysesRoute: typeof AnalysesRoute
+  CroissanceRoute: typeof CroissanceRoute
+  DonneesRoute: typeof DonneesRoute
+  PetroleRoute: typeof PetroleRoute
+  PopulationRoute: typeof PopulationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +107,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses': {
+      id: '/analyses'
+      path: '/analyses'
+      fullPath: '/analyses'
+      preLoaderRoute: typeof AnalysesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/croissance': {
+      id: '/croissance'
+      path: '/croissance'
+      fullPath: '/croissance'
+      preLoaderRoute: typeof CroissanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donnees': {
+      id: '/donnees'
+      path: '/donnees'
+      fullPath: '/donnees'
+      preLoaderRoute: typeof DonneesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/petrole': {
+      id: '/petrole'
+      path: '/petrole'
+      fullPath: '/petrole'
+      preLoaderRoute: typeof PetroleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/population': {
+      id: '/population'
+      path: '/population'
+      fullPath: '/population'
+      preLoaderRoute: typeof PopulationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalysesRoute: AnalysesRoute,
+  CroissanceRoute: CroissanceRoute,
+  DonneesRoute: DonneesRoute,
+  PetroleRoute: PetroleRoute,
+  PopulationRoute: PopulationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
