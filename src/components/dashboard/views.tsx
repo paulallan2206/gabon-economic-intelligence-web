@@ -97,6 +97,85 @@ function OilDimensions() {
     </div>
   );
 }
+function KeyFindings() {
+  const { start, end } = usePeriod();
+  const gdp = meanValue("gdp_growth", start, end);
+  const perHead = meanValue("gdp_per_capita_growth", start, end);
+  const gap = gdp !== null && perHead !== null ? gdp - perHead : null;
+  const levels = correlationSample(observations, oilIds, start, end, false);
+  const changes = correlationSample(observations, oilIds, start, end, true);
+  const rLevels = pearson(levels, 0, 2);
+  const rChanges = pearson(changes, 0, 2);
+  const missing = observations.filter(
+    (row) => row.value === null && row.year >= start && row.year <= end,
+  ).length;
+  const fmt = (v: number | null, d = 2) => (v === null ? "—" : formatNumber(v, d));
+  const findings = [
+    {
+      tone: "green",
+      label: "Croissance absorbée par la démographie",
+      value: fmt(gap),
+      unit: "pt/an",
+      text:
+        gap === null
+          ? "Données insuffisantes sur la période pour comparer les deux croissances."
+          : `Écart moyen entre la croissance du PIB réel (${fmt(gdp)} %) et celle du PIB réel par habitant (${fmt(perHead)} %).`,
+      to: "/croissance" as const,
+    },
+    {
+      tone: "gold",
+      label: "Rentes et recettes pétrolières, en niveaux",
+      value: fmt(rLevels),
+      unit: "r de Pearson",
+      text: `Corrélation des niveaux sur ${levels.length} années communes aux trois dimensions : des séries qui évoluent ensemble.`,
+      to: "/analyses" as const,
+    },
+    {
+      tone: "blue",
+      label: "Les mêmes, en variations annuelles",
+      value: fmt(rChanges),
+      unit: "r de Pearson",
+      text: `Sur ${changes.length} variations strictement annuelles, le lien est ${rChanges !== null && rLevels !== null && Math.abs(rChanges) < Math.abs(rLevels) ? "plus faible : une part du lien en niveaux vient de tendances communes" : "à interpréter avec prudence"}.`,
+      to: "/analyses" as const,
+    },
+    {
+      tone: "green",
+      label: "Rigueur méthodologique",
+      value: String(missing),
+      unit: "valeurs manquantes conservées",
+      text: "Aucune valeur imputée ; les variations qui enjambent une année manquante sont exclues des calculs.",
+      to: "/donnees" as const,
+    },
+  ];
+  return (
+    <section className="findings" aria-labelledby="findings-title">
+      <div className="findings-head">
+        <div className="eyebrow">
+          <span />
+          NOS RÉSULTATS D’ANALYSE · {start}–{end}
+        </div>
+        <h2 id="findings-title">Ce que révèlent les données</h2>
+        <p>Chiffres recalculés en direct à partir de vos fichiers, selon la période choisie.</p>
+      </div>
+      <div className="findings-grid">
+        {findings.map((f) => (
+          <Link key={f.label} to={f.to} className={`finding accent-${f.tone}`}>
+            <span className="finding-label">{f.label}</span>
+            <span className="finding-value">
+              {f.value}
+              <small>{f.unit}</small>
+            </span>
+            <span className="finding-text">{f.text}</span>
+            <span className="finding-link">
+              Voir le détail <ArrowRight size={14} />
+            </span>
+          </Link>
+        ))}
+      </div>
+      <p className="findings-foot">Corrélations descriptives : elles ne prouvent aucune causalité.</p>
+    </section>
+  );
+}
 export function Overview() {
   const { start, end } = usePeriod();
   const [mode, setMode] = useState("growth");
@@ -108,7 +187,7 @@ export function Overview() {
         description="Croissance, démographie et pétrole : une lecture croisée de 25 années d’évolution."
       />
       <PeriodFilter />
-      <DataNotice />
+      <KeyFindings />
       <SectionHeading
         number="01"
         title="Les grands indicateurs"
@@ -186,6 +265,7 @@ export function Overview() {
           </Button>
         </div>
       </div>
+      <DataNotice />
     </>
   );
 }
