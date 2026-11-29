@@ -1,0 +1,17 @@
+{
+    "complete_dataset_rows": 26,
+    "common_period_rows": 20,
+    "annual_changes_rows": 19,
+    "first_common_year": 2000,
+    "last_common_year": 2021,
+    "indicators": [
+        "oil_rents_pct_gdp",
+        "fuel_exports_pct_merchandise",
+        "oil_revenue_share_pct"
+    ],
+    "missing_values": {
+        "oil_rents_pct_gdp": 4,
+        "fuel_exports_pct_merchandise": 2,
+        "oil_revenue_share_pct": 3
+    }
+}
