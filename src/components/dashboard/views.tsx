@@ -32,6 +32,7 @@ import {
   pearson,
   exportObservations,
   meanValue,
+  summaryStats,
   type IndicatorId,
 } from "@/lib/economic-data";
 import { EconomicChart } from "./economic-chart";
@@ -184,7 +185,7 @@ export function Overview() {
       <PageHeading
         eyebrow="COMPRENDRE LE GABON"
         title="L’économie gabonaise, en perspective."
-        description="Croissance, démographie et pétrole : une lecture croisée de 25 années d’évolution."
+        description="Croissance, démographie et pétrole : une lecture croisée de 2000 à 2025, soit 26 années calendaires."
       />
       <PeriodFilter />
       <KeyFindings />
@@ -269,6 +270,46 @@ export function Overview() {
     </>
   );
 }
+function GrowthStats() {
+  const { start, end } = usePeriod();
+  const ids: IndicatorId[] = ["gdp_growth", "gdp_per_capita_growth"];
+  return (
+    <div className="reading-note">
+      <Info />
+      <div>
+        <h3>Statistiques descriptives sur {start}–{end}</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left">
+                <th>Série (% annuel)</th><th>Obs.</th><th>Moyenne</th><th>Médiane</th>
+                <th>Min</th><th>Max</th><th>Années &gt; 0</th><th>Années &lt; 0</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ids.map((id) => {
+                const s = summaryStats(id, start, end);
+                return (
+                  <tr key={id}>
+                    <td>{indicators[id].shortLabel}</td>
+                    <td>{s?.count ?? "—"}</td>
+                    <td>{formatNumber(s?.mean ?? null)}</td>
+                    <td>{formatNumber(s?.median ?? null)}</td>
+                    <td>{formatNumber(s?.min ?? null)}</td>
+                    <td>{formatNumber(s?.max ?? null)}</td>
+                    <td>{s?.positive ?? "—"}</td>
+                    <td>{s?.negative ?? "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p>Calculé uniquement sur les observations disponibles ; aucune valeur n’est imputée.</p>
+      </div>
+    </div>
+  );
+}
 export function Growth() {
   return (
     <>
@@ -301,6 +342,7 @@ export function Growth() {
           </p>
         </div>
       </div>
+      <GrowthStats />
       <EconomicChart
         title="PIB par habitant en dollars courants"
         subtitle="USD courants · Les variations reflètent aussi les prix et les taux de change"
@@ -369,6 +411,10 @@ export function Oil() {
             <d.icon />
             <h3>{d.name}</h3>
             <p>{d.measure}</p>
+            <p>
+              Unité : {indicators[d.id].unit} · {getCoverage(d.id).available} observations sur 26
+              ({getCoverage(d.id).first}–{getCoverage(d.id).last})
+            </p>
             <span>{indicators[d.id].source}</span>
           </div>
         ))}

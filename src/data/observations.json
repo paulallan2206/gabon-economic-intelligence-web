@@ -1139,7 +1139,7 @@
     "value": null,
     "source": "Banque mondiale · WDI",
     "sourceFile": "data/processed/oil_dependency_complete.csv",
-    "status": "reported",
+    "status": "missing",
     "reference": "Banque mondiale · WDI"
   },
   {
@@ -1148,7 +1148,7 @@
     "value": null,
     "source": "Banque mondiale · WDI",
     "sourceFile": "data/processed/oil_dependency_complete.csv",
-    "status": "reported",
+    "status": "missing",
     "reference": "Banque mondiale · WDI"
   },
   {
@@ -1157,7 +1157,7 @@
     "value": null,
     "source": "Banque mondiale · WDI",
     "sourceFile": "data/processed/oil_dependency_complete.csv",
-    "status": "reported",
+    "status": "missing",
     "reference": "Banque mondiale · WDI"
   },
   {
@@ -1166,7 +1166,7 @@
     "value": null,
     "source": "Banque mondiale · WDI",
     "sourceFile": "data/processed/oil_dependency_complete.csv",
-    "status": "reported",
+    "status": "missing",
     "reference": "Banque mondiale · WDI"
   },
   {
@@ -1391,7 +1391,7 @@
     "value": null,
     "source": "Banque mondiale · WDI",
     "sourceFile": "data/processed/oil_dependency_complete.csv",
-    "status": "reported",
+    "status": "missing",
     "reference": "Banque mondiale · WDI"
   },
   {
@@ -1400,7 +1400,7 @@
     "value": null,
     "source": "Banque mondiale · WDI",
     "sourceFile": "data/processed/oil_dependency_complete.csv",
-    "status": "reported",
+    "status": "missing",
     "reference": "Banque mondiale · WDI"
   },
   {

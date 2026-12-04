@@ -234,3 +234,28 @@ export function exportObservations(
   anchor.click();
   URL.revokeObjectURL(url);
 }
+export function summaryStats(id: IndicatorId, start: number, end: number) {
+  const values = observations
+    .filter((row) => row.indicator === id && row.year >= start && row.year <= end)
+    .map((row) => row.value)
+    .filter((value): value is number => value !== null && Number.isFinite(value))
+    .sort((a, b) => a - b);
+  if (!values.length) return null;
+  const mid = Math.floor(values.length / 2);
+  return {
+    count: values.length,
+    mean: values.reduce((sum, value) => sum + value, 0) / values.length,
+    median: values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2,
+    min: values[0],
+    max: values[values.length - 1],
+    positive: values.filter((value) => value > 0).length,
+    negative: values.filter((value) => value < 0).length,
+  };
+}
+export function baseIndex(id: IndicatorId, year: number, baseYear = 2000) {
+  const find = (y: number) =>
+    observations.find((row) => row.indicator === id && row.year === y)?.value ?? null;
+  const base = find(baseYear);
+  const value = find(year);
+  return base === null || value === null || base === 0 ? null : (value / base) * 100;
+}

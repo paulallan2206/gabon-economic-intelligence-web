@@ -114,3 +114,25 @@ describe("Imported coverage and correlations", () => {
     );
   });
 });
+
+describe("Audit des statistiques", () => {
+  it("computes descriptive statistics of real GDP growth from the source CSV", async () => {
+    const { summaryStats } = await import("./economic-data");
+    const s = summaryStats("gdp_growth", 2000, 2025);
+    expect(s?.count).toBe(26);
+    expect(s?.mean).toBeCloseTo(2.233970153846154, 10);
+    expect(s?.median).toBeCloseTo(2.355954, 10);
+    expect(s?.min).toBe(-3.633418);
+    expect(s?.max).toBe(7.374775);
+    expect([s?.positive, s?.negative]).toEqual([20, 6]);
+  });
+  it("matches the archived base 100 index and leaves missing years empty", async () => {
+    const { baseIndex } = await import("./economic-data");
+    expect(baseIndex("oil_rents", 2015)).toBeCloseTo(22.855660797552645, 10);
+    expect(baseIndex("oil_revenue", 2015)).toBeCloseTo(58.03008048478614, 10);
+    expect(baseIndex("oil_revenue", 2006)).toBeNull();
+  });
+  it("never labels an empty value as published", () => {
+    expect(observations.filter((r) => r.value === null && r.status !== "missing")).toHaveLength(0);
+  });
+});
