@@ -245,9 +245,9 @@ export function summaryStats(id: IndicatorId, start: number, end: number) {
   return {
     count: values.length,
     mean: values.reduce((sum, value) => sum + value, 0) / values.length,
-    median: values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2,
-    min: values[0],
-    max: values[values.length - 1],
+    median: values.length % 2 ? values[mid]! : (values[mid - 1]! + values[mid]!) / 2,
+    min: values[0]!,
+    max: values[values.length - 1]!,
     positive: values.filter((value) => value > 0).length,
     negative: values.filter((value) => value < 0).length,
   };
