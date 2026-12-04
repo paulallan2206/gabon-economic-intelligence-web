@@ -37,6 +37,8 @@ import {
 } from "@/lib/economic-data";
 import { EconomicChart } from "./economic-chart";
 import { ObservationTable } from "./observation-table";
+import { BaseIndexChart, GdpComparison, PopulationValidation } from "./analysis-panels";
+import { spearman } from "@/lib/analysis-data";
 const dimensions = [
   {
     id: "oil_rents" as const,
@@ -343,12 +345,26 @@ export function Growth() {
         </div>
       </div>
       <GrowthStats />
+      <GdpComparison />
       <EconomicChart
         title="PIB par habitant en dollars courants"
         subtitle="USD courants · Les variations reflètent aussi les prix et les taux de change"
         series={[{ id: "gdp_per_capita", label: "PIB par habitant", tone: "blue" }]}
       />
     </>
+  );
+}
+function PopulationStats() {
+  const { start, end } = usePeriod();
+  const s = summaryStats("population_growth", start, end);
+  const c = getCoverage("population_growth", start, end);
+  return (
+    <div className="stats-grid" aria-label="Statistiques démographiques">
+      <div><span>Observations ({start}–{end})</span><strong>{s?.count ?? 0} · {c.missing} manquante(s)</strong></div>
+      <div><span>Moyenne · médiane</span><strong>{formatNumber(s?.mean ?? null)} % · {formatNumber(s?.median ?? null)} %</strong></div>
+      <div><span>Minimum</span><strong>{formatNumber(s?.min ?? null)} %</strong></div>
+      <div><span>Maximum</span><strong>{formatNumber(s?.max ?? null)} %</strong></div>
+    </div>
   );
 }
 export function Population() {
@@ -385,6 +401,8 @@ export function Population() {
           </p>
         </div>
       </div>
+      <PopulationStats />
+      <PopulationValidation />
     </>
   );
 }
@@ -404,6 +422,7 @@ export function Oil() {
         subtitle="Parts en % · Les dénominateurs diffèrent selon la dimension"
         series={dimensions.map((d) => ({ id: d.id, label: d.name, tone: d.tone }))}
       />
+      <BaseIndexChart />
       <SectionHeading number="01" title="Des mesures à ne pas confondre" />
       <div className="method-list">
         {dimensions.map((d) => (
@@ -436,6 +455,8 @@ export function Oil() {
 }
 export function Analyses() {
   const [mode, setMode] = useState("levels");
+  const [method, setMethod] = useState<"pearson" | "spearman">("pearson");
+  const coefficient = method === "pearson" ? pearson : spearman;
   const { start, end } = usePeriod();
   const sample = correlationSample(observations, oilIds, start, end, mode === "changes");
   return (
@@ -459,6 +480,24 @@ export function Analyses() {
                 ? "Relations entre les niveaux annuels observés"
                 : "Relations entre les variations de deux années consécutives"}
             </p>
+          </div>
+          <div className="segmented" aria-label="Coefficient">
+            <Button
+              variant="ghost"
+              size="sm"
+              className={method === "pearson" ? "selected" : ""}
+              onClick={() => setMethod("pearson")}
+            >
+              Pearson
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className={method === "spearman" ? "selected" : ""}
+              onClick={() => setMethod("spearman")}
+            >
+              Spearman
+            </Button>
           </div>
           <div className="segmented">
             <Button
@@ -495,7 +534,7 @@ export function Analyses() {
                   <th>{d.name}</th>
                   {dimensions.map((other, b) => (
                     <td key={other.name}>
-                      <span>{formatNumber(pearson(sample, a, b), 3)}</span>
+                      <span>{formatNumber(coefficient(sample, a, b), 3)}</span>
                       <small>
                         {sample.length >= 3 ? `n = ${sample.length}` : "Observations insuffisantes"}
                       </small>
@@ -507,7 +546,7 @@ export function Analyses() {
           </table>
         </div>
         <p className="matrix-footnote">
-          Pearson · {mode === "levels" ? "niveaux en %" : "variations en points de pourcentage"} ·{" "}
+          {method === "pearson" ? "Pearson (relation linéaire)" : "Spearman (rangs moyens, relation monotone)"} · {mode === "levels" ? "niveaux en %" : "variations en points de pourcentage"} ·{" "}
           {sample.length} observations communes{" "}
           {sample.length ? `(${sample[0]?.year}–${sample.at(-1)?.year})` : ""} · filtre {start}–
           {end}. Minimum : 3 observations et variance non nulle.
@@ -525,6 +564,14 @@ export function Analyses() {
             {mode === "levels"
               ? "Des tendances communes peuvent augmenter la corrélation sans traduire une relation directe entre les dimensions. Les résultats nécessitent une lecture prudente."
               : "Les variations sont calculées uniquement entre deux années consécutives renseignées et incluses dans le filtre. Les exports du projet contiennent 19 différences, dont 2005→2007 et 2010→2012 : ces écarts sur deux ans sont exclus ici. Sur 2000–2025, 17 variations annuelles communes subsistent. Aucun zéro ne remplace une absence."}
+          </p>
+          <p>
+            Spearman complète Pearson sans le remplacer : il compare les rangs des années, donc il est moins sensible aux
+            valeurs extrêmes (comme 2015–2016) et capte une relation monotone non linéaire. Il est calculé sur exactement
+            le même échantillon commun. Sur 2000–2025 en niveaux, il reproduit le fichier oil_dependency_spearman.csv
+            (n = 20). En variations, les fichiers d’origine incluent deux écarts sur deux ans que la plateforme exclut : les
+            valeurs affichées diffèrent donc volontairement de oil_dependency_changes_spearman.csv. Avec 17 à 20 années,
+            l’incertitude reste élevée et aucun coefficient ne démontre une causalité.
           </p>
         </div>
       </div>

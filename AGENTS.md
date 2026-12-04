@@ -40,3 +40,5 @@ use the editor.
 - Calculate Pearson correlations on the all-dimensions common sample; annual changes require consecutive calendar years inside the selected period so missing years cannot produce multi-year differences.
 - Render data charts with Recharts using semantic CSS tokens and connectNulls=false; CSV exports retain empty values and include units, source references, and statuses.
 - Keep each analysis section as a separate content route with its own metadata so navigation and page sharing remain meaningful.
+- Complementary analyses (Spearman, base-100 index, source comparisons) live in src/lib/analysis-data.ts; Spearman uses average ranks on the same common sample as Pearson and never replaces it; base-100 keeps base year 2000 on the three-dimension common sample to reproduce oil_dependency_index_base100.csv.
+- Validation panels read the original source CSVs via ?raw without recalculating them, so displayed checks stay traceable to the project's exports.
