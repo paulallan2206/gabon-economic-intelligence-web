@@ -17,7 +17,9 @@ import {
   baseIndexRows,
   gapSummary,
   gdpComparison,
+  nationalPopulationCheck,
   populationValidation,
+  yearsOver,
 } from "@/lib/analysis-data";
 
 const stroke = { green: "var(--primary)", blue: "var(--blue)", gold: "var(--gold-ink)" } as const;
@@ -148,6 +150,7 @@ export function BaseIndexChart() {
       <div className="panel-heading">
         <div>
           <h2>Indice base 100 des trois dépendances</h2>
+          <p><strong>Indice base 100 en 2000. La référence reste fixe quelle que soit la période sélectionnée.</strong></p>
           <p>Indice sans unité · année de référence {BASE_YEAR} = 100 · échantillon commun aux trois dimensions</p>
         </div>
       </div>
@@ -193,6 +196,17 @@ function GapStats({ rows, unit }: { rows: { gap: number | null }[]; unit: string
   );
 }
 
+function DivergenceList({ rows }: { rows: { year: number; gap: number | null }[] }) {
+  const over = yearsOver(rows);
+  return (
+    <div className="matrix-footnote">
+      <strong>Années où l’écart dépasse 0,1 point ({over.length}) : </strong>
+      {over.length
+        ? over.map((r) => `${r.year} (${r.gap! > 0 ? "+" : ""}${formatNumber(r.gap, 2)})`).join(" · ")
+        : "aucune"}
+    </div>
+  );
+}
 export function GdpComparison() {
   const { start, end } = usePeriod();
   const rows = gdpComparison(start, end);
@@ -200,7 +214,7 @@ export function GdpComparison() {
     <section className="chart-panel">
       <div className="panel-heading">
         <div>
-          <h2>Gabon Eco et Banque mondiale : même indicateur, deux sources</h2>
+          <h2>PIB réel : Banque mondiale (référence) et Gabon Eco (comparaison)</h2>
           <p>Croissance annuelle du PIB réel · % · {start}–{end}</p>
         </div>
         <Scale />
@@ -210,13 +224,14 @@ export function GdpComparison() {
         reference={0}
         label={`Comparaison PIB réel Gabon Eco et Banque mondiale, ${start}–${end}`}
         lines={[
-          { key: "national", label: "Gabon Eco", tone: "green", unit: "%" },
-          { key: "wb", label: "Banque mondiale · WDI", tone: "blue", unit: "%" },
+          { key: "wb", label: "Référence · Banque mondiale WDI", tone: "blue", unit: "%" },
+          { key: "national", label: "Comparaison · Gabon Eco", tone: "green", unit: "%" },
         ]}
       />
       <GapStats rows={rows} unit="pt" />
+      <DivergenceList rows={rows} />
       <div className="chart-source">
-        <span>Sources : gabon_eco_gdp_real_growth.csv · wb_gdp_real_growth.csv</span>
+        <span>Référence : wb_gdp_real_growth.csv (WDI) · comparaison : gabon_eco_gdp_real_growth.csv</span>
         <span>Écart = Gabon Eco − Banque mondiale, en points de pourcentage</span>
       </div>
       <div className="reading-note">
@@ -224,7 +239,8 @@ export function GdpComparison() {
         <div>
           <h3>Une comparaison légitime, mais pas un classement</h3>
           <p>
-            Les deux séries mesurent la même chose (variation annuelle du PIB en volume, en %), sur les mêmes années. Elles
+            La Banque mondiale est retenue comme série de référence ; Gabon Eco est conservée comme série comparative.
+            Aucune observation n’est modifiée. Les deux séries mesurent la même chose (variation annuelle du PIB en volume, en %), sur les mêmes années. Elles
             divergent nettement certaines années, notamment 2005–2010 et 2025 : révisions, millésimes ou méthodes de
             comptes nationaux différents. L’écart signale une incertitude de mesure ; il ne permet pas de dire quelle source
             est « juste ». Le PIB par habitant en USD courants n’a pas d’équivalent Banque mondiale dans les fichiers
@@ -239,37 +255,54 @@ export function GdpComparison() {
 export function PopulationValidation() {
   const { start, end } = usePeriod();
   const rows = populationValidation(start, end);
+  const national = nationalPopulationCheck(start, end);
   return (
     <section className="chart-panel">
       <div className="panel-heading">
         <div>
-          <h2>Validation de la croissance démographique</h2>
+          <h2>Contrôle de cohérence démographique</h2>
           <p>Croissance implicite et croissance observée · % annuel · {start}–{end}</p>
         </div>
       </div>
+      <h3 className="matrix-footnote"><strong>1. Contrôle mixte du fichier d’origine (non indépendant)</strong></h3>
       <SimpleChart
         rows={rows.map((r) => ({ year: r.year, implied: r.implied, wb: r.wb }))}
         reference={0}
-        label={`Validation démographique, ${start}–${end}`}
+        label={`Contrôle mixte démographique, ${start}–${end}`}
         lines={[
-          { key: "wb", label: "Observée · WDI", tone: "blue", unit: "%" },
-          { key: "implied", label: "Implicite (PIB / PIB par habitant)", tone: "gold", unit: "%" },
+          { key: "wb", label: "Population observée · Banque mondiale WDI", tone: "blue", unit: "%" },
+          { key: "implied", label: "Implicite · PIB WDI / PIB par habitant Gabon Eco", tone: "gold", unit: "%" },
         ]}
       />
       <GapStats rows={rows} unit="pt" />
       <div className="chart-source">
-        <span>Source : population_growth_validation.csv (valeurs non recalculées)</span>
-        <span>Implicite = (1 + g PIB) / (1 + g PIB/hab) − 1</span>
+        <span>Source : population_growth_validation.csv · calcul recontrôlé à l’identique</span>
+        <span>Implicite = (1 + g PIB WDI) / (1 + g PIB/hab Gabon Eco) − 1</span>
       </div>
+      <h3 className="matrix-footnote"><strong>2. Contrôle à partir des seules séries Gabon Eco</strong></h3>
+      <SimpleChart
+        rows={national.map((r) => ({ year: r.year, implied: r.implied, wb: r.wb }))}
+        reference={0}
+        label={`Contrôle national démographique, ${start}–${end}`}
+        lines={[
+          { key: "wb", label: "Population observée · Banque mondiale WDI", tone: "blue", unit: "%" },
+          { key: "implied", label: "Implicite · PIB et PIB par habitant Gabon Eco", tone: "green", unit: "%" },
+        ]}
+      />
+      <GapStats rows={national} unit="pt" />
+      <DivergenceList rows={national} />
       <div className="reading-note">
         <Info />
         <div>
-          <h3>Ce que montre ce contrôle</h3>
+          <h3>Pourquoi ce n’est pas une validation indépendante</h3>
           <p>
-            L’écart reste inférieur à 0,07 point chaque année : les séries de PIB et de PIB par habitant sont cohérentes avec
-            la population WDI. L’écart résiduel, toujours positif, vient de la formule et des arrondis. Limite : le fichier
-            source combine la croissance du PIB de la Banque mondiale et la croissance par habitant Gabon Eco (colonne
-            nommée « wb »), ce qui est un choix méthodologique du projet d’origine.
+            Dans le fichier d’origine, la colonne intitulée « wb_gdp_per_capita_growth_pct » contient en réalité les
+            valeurs Gabon Eco (identiques à la décimale près). Le premier contrôle mélange donc le PIB de la Banque
+            mondiale et le PIB par habitant Gabon Eco ; son faible écart (moins de 0,07 point) montre une cohérence
+            arithmétique, pas une confirmation indépendante. Le second contrôle n’utilise que Gabon Eco : ses écarts
+            plus importants reproduisent les divergences de PIB entre les deux sources. Les fichiers fournis ne
+            contiennent pas de série de croissance du PIB par habitant réellement issue de la Banque mondiale, ni la
+            base démographique utilisée par Gabon Eco : la validation indépendante reste à effectuer.
           </p>
         </div>
       </div>

@@ -49,3 +49,15 @@ describe("Complementary analyses", () => {
     expect(gapSummary(rows)!.maxAbs).toBeLessThan(0.07);
   });
 });
+import { recomputedMixedImplied, nationalPopulationCheck, yearsOver } from "./analysis-data";
+describe("Third-pass methodology", () => {
+  it("recomputes the export's mixed implied population growth exactly", () => {
+    for (const r of populationValidation(2000, 2025)) expect(recomputedMixedImplied(r.year)).toBeCloseTo(r.implied!, 10);
+  });
+  it("lists WB vs Gabon Eco GDP years diverging by more than 0.1 point", () => {
+    expect(yearsOver(gdpComparison(2000, 2025)).map((r) => r.year)).toEqual([2005, 2006, 2007, 2008, 2009, 2010, 2013, 2014, 2025]);
+  });
+  it("builds the national-only check on 26 years without filling gaps", () => {
+    expect(nationalPopulationCheck(2000, 2025).filter((r) => r.gap !== null)).toHaveLength(26);
+  });
+});

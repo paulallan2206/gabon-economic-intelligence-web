@@ -102,3 +102,23 @@ export function gapSummary(rows: { gap: number | null }[]) {
     over01: abs.filter((v) => v > 0.1).length,
   };
 }
+/** Recomputes the export's implied growth: (1 + WB real GDP growth) / (1 + Gabon Eco per-capita growth) − 1. */
+export function recomputedMixedImplied(year: number) {
+  const g = wbGdp.get(year) ?? null;
+  const pc = valueOf("gdp_per_capita_growth", year);
+  return g === null || pc === null ? null : ((1 + g / 100) / (1 + pc / 100) - 1) * 100;
+}
+/** Implied growth from Gabon Eco series only (GDP and GDP per capita) against WDI population. */
+export function nationalPopulationCheck(start: number, end: number) {
+  return Array.from({ length: end - start + 1 }, (_, i) => {
+    const year = start + i;
+    const g = valueOf("gdp_growth", year);
+    const pc = valueOf("gdp_per_capita_growth", year);
+    const implied = g === null || pc === null ? null : ((1 + g / 100) / (1 + pc / 100) - 1) * 100;
+    const wb = valueOf("population_growth", year);
+    return { year, implied, wb, gap: implied !== null && wb !== null ? implied - wb : null };
+  });
+}
+export function yearsOver(rows: { year: number; gap: number | null }[], threshold = 0.1) {
+  return rows.filter((r) => r.gap !== null && Math.abs(r.gap) > threshold);
+}
